@@ -1,0 +1,114 @@
+version: "3.7"
+
+networks:
+  ndsnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 192.168.0.0/24
+
+services:
+  webserver:
+    networks:
+      ndsnet:
+        ipv4_address: 192.168.0.2
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  scheduler:
+    networks:
+      ndsnet:
+        ipv4_address: 192.168.0.3
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  triggerer:
+    networks:
+      ndsnet:
+        ipv4_address: 192.168.0.4
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  postgres:
+    networks:
+      ndsnet:
+        ipv4_address: 192.168.0.5
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  minio:
+    image: minio/minio:latest
+    container_name: minio
+    hostname: minio
+    restart: always
+    volumes:
+      - ./include/data/minio:/data
+    ports:
+      - 9000:9000
+      - 9001:9001
+    environment:
+      MINIO_ROOT_USER: minio
+      MINIO_ROOT_PASSWORD: minio123
+    command: server /data --console-address ":9001"
+    networks:
+      ndsnet:
+        ipv4_address: 192.168.0.6
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  spark-master:
+    image: airflow/spark-master
+    build: ./spark/master
+    container_name: spark-master
+    ports:
+      - "8082:8080"
+      - "7077:7077"
+    environment:
+      - INIT_DAEMON_STEP=setup_spark
+    networks:
+      ndsnet:
+        ipv4_address: 192.168.0.7
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  spark-worker:
+    image: airflow/spark-worker
+    build: ./spark/worker
+    container_name: spark-worker
+    depends_on:
+      - spark-master
+    ports:
+      - "8081:8081"
+    environment:
+      - "SPARK_MASTER=spark://spark-master:7077"
+    networks:
+      ndsnet:
+        ipv4_address: 192.168.0.8
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  metabase:
+    image: metabase/metabase:v0.50.4
+    restart: always
+    ports:
+      - 3000:3000
+    volumes:
+      - ./include/data/metabase:/metabase-data
+    networks:
+      ndsnet:
+        ipv4_address: 192.168.0.9
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  docker-proxy:
+    image: alpine/socat
+    command: "TCP4-LISTEN:2375,fork,reuseaddr UNIX-CONNECT:/var/run/docker.sock"
+    ports:
+      - "2376:2375"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      ndsnet:
+        ipv4_address: 192.168.0.10
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
