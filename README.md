@@ -6,7 +6,7 @@ Airflow の検証用リポジトリ
 
 1. **Astronomer CLI のインストール**
 
-    このプロジェクトは [Astronomer CLI](https://docs.astronomer.io/astro-cli) を使用してローカル開発環境を構築します。
+    このプロジェクトは [Astronomer CLI](https://www.astronomer.io/docs/astro/cli/overview) を使用してローカル開発環境を構築します。
     上記ページにアクセスし、事前にインストールをお願いします。
 
 2. **AstroProject 立ち上げ**
