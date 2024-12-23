@@ -42,9 +42,35 @@ Airflow の検証用リポジトリ
     localhost:8080にアクセスし、admin/adminでログイン
     DAGの実行をし、ログの確認をする
 
+
+## テスト実行**
+1. **apache airflow のコンテナに入る**
+
+    プロジェクトのルートディレクトリに移動し、以下のコマンドを実行
+    ```bash
+    astro dev bash
+    ```
+2. **DAG単体テストを行う**
+
+    [Apache CLI](https://airflow.apache.org/docs/apache-airflow/stable/cli-and-env-variables-ref.html)を使用します。
+    ```bash
+    airflow tasks test <DAG_ID> <TASK_ID> <EXECUTION_DATE>
+    ```
+    でテストが実行可能です。
+
+    ex:
+    ```
+    airflow tasks test stock_market is_api_available_AAPL 2023-01-01
+    ```
+    などを実行すると、DAG単体コンテナ内でシミュレートとテストがなされます。戻り値の確認に最適です。
+
+
+
 ### NOTE
 - spark, minioは必要に応じてリプレースまたは変更をしてください。
-- あくまでも、Astronomer検証のためのソースコードです。いかなるプロジェクトと関連性はありません。
+- あくまでも、Astronomer検証のためのソースコード・アプリケーションです。いかなるプロジェクトと関連性はありません。
+- 参考までにアーキテクチャの概要は以下の通りです。
+[![](https://mermaid.ink/img/pako:eNqdlu9L20AYx_-VEPFdha6DYsMQBjIYzCHrqy0d4bxckqNpLiRXXSeCtkw7cOiGc2Mw3ITpcJu-2QsVp39MTOte-S_sckm6pGll3b1I78dznzz3PM_3mkUREhWJkqg7wDaEB48qlsDaY2AQIvOncA9bwIJIuDt7_86cM-W11rzWmde88De2_fN3TyVJckndgSjciV0F2FgB8wCbYM5Ecv9EwGAob-XQ3zjqbn3tLO93d0-vDl4FJNshELluiNIQhYbiUgKriu1gtiBnpwJc59PB5fnnnmMcHfuWIrKNDopZyUHqYF7zzQy2MPFWvl1efPR_vOdnZNZAjw6pEacGaM-p5ChF6rz96f_avT5rl23gVK_PXiY8wpYewnRElRBBkapAd17OzPBDclbnuO2tXAzKQdI_HVnIARQpasMCNQwVG1BDHjgboMNT-i8Y-tBrvfaaJ92tnU57M-CaRMcwpJoEqAolirpgyIl-f-xmiUt1B7nDw_eQUKw15LIJYDUcYAgoJlaA8g_XL09Xfy9_6O58CXZaifVwO0_OLZn_8Jc3T7xW22t95y4cZ17Hgy_zZ7qA1_a6m6uDUsLRhX9_Q3xkOe70xWTPa-57zV2vtcH7JxnADKJgDrhIjjt9Sju62tv217eDffPYrQMTP48CktCrMDExldHfYFVy06yYhumOmyf1kpUTNwkzM2QxJZMBOuJGPEvDFjO6GCKgv74UbrIYqIcbBMQ3JQo_owpuEJdAujJCl6LkDt4YqiLO6Pi4UKYNk5WkYLEbOsJBE7juNNKE8MoVNGya0pimoSIq5lzqkCqSxiDMsxYNJxawSg2pYD_LQWISRxq7zVsfL1JADCxpJVDqAUusjQqMyjsCqgyoaT1gPl8sQvhfHgYBCZmIIRLMYjGfH5WZvFt6sWTUQiqWpdJo1JRCe86qyQBMsgRNjhhRfhNHuMBHtZSI5z8lSMyJNcRUgFX2h78Y4CsiNVANVUSJddVAemLFWmJ2oE5JuWFBUaJOHeVEh9R1Q5Q0YLpsVLdVJo5pDNhXQy02sYH1hJBazwipmNXATPh5wb8ylv4AOEZKJg?type=png)](https://mermaid.live/edit#pako:eNqdlu9L20AYx_-VEPFdha6DYsMQBjIYzCHrqy0d4bxckqNpLiRXXSeCtkw7cOiGc2Mw3ITpcJu-2QsVp39MTOte-S_sckm6pGll3b1I78dznzz3PM_3mkUREhWJkqg7wDaEB48qlsDaY2AQIvOncA9bwIJIuDt7_86cM-W11rzWmde88De2_fN3TyVJckndgSjciV0F2FgB8wCbYM5Ecv9EwGAob-XQ3zjqbn3tLO93d0-vDl4FJNshELluiNIQhYbiUgKriu1gtiBnpwJc59PB5fnnnmMcHfuWIrKNDopZyUHqYF7zzQy2MPFWvl1efPR_vOdnZNZAjw6pEacGaM-p5ChF6rz96f_avT5rl23gVK_PXiY8wpYewnRElRBBkapAd17OzPBDclbnuO2tXAzKQdI_HVnIARQpasMCNQwVG1BDHjgboMNT-i8Y-tBrvfaaJ92tnU57M-CaRMcwpJoEqAolirpgyIl-f-xmiUt1B7nDw_eQUKw15LIJYDUcYAgoJlaA8g_XL09Xfy9_6O58CXZaifVwO0_OLZn_8Jc3T7xW22t95y4cZ17Hgy_zZ7qA1_a6m6uDUsLRhX9_Q3xkOe70xWTPa-57zV2vtcH7JxnADKJgDrhIjjt9Sju62tv217eDffPYrQMTP48CktCrMDExldHfYFVy06yYhumOmyf1kpUTNwkzM2QxJZMBOuJGPEvDFjO6GCKgv74UbrIYqIcbBMQ3JQo_owpuEJdAujJCl6LkDt4YqiLO6Pi4UKYNk5WkYLEbOsJBE7juNNKE8MoVNGya0pimoSIq5lzqkCqSxiDMsxYNJxawSg2pYD_LQWISRxq7zVsfL1JADCxpJVDqAUusjQqMyjsCqgyoaT1gPl8sQvhfHgYBCZmIIRLMYjGfH5WZvFt6sWTUQiqWpdJo1JRCe86qyQBMsgRNjhhRfhNHuMBHtZSI5z8lSMyJNcRUgFX2h78Y4CsiNVANVUSJddVAemLFWmJ2oE5JuWFBUaJOHeVEh9R1Q5Q0YLpsVLdVJo5pDNhXQy02sYH1hJBazwipmNXATPh5wb8ylv4AOEZKJg)
 
 ========
 
