@@ -1,7 +1,50 @@
 # di_airflow_poc
 Airflow の検証用リポジトリ
 
-以下、astronomer公式のOverview
+## セットアップ手順
+以下の作業はmainブランチをgit cloneする前に行ってください。
+
+1. **Astronomer CLI のインストール**
+
+    このプロジェクトは [Astronomer CLI](https://docs.astronomer.io/astro-cli) を使用してローカル開発環境を構築します。
+    上記ページにアクセスし、事前にインストールをお願いします。
+
+2. **AstroProject 立ち上げ**
+    
+    Astronomer CLIを正常にどうさせるために以下のコマンドをプロジェクトのルートディレクトリで実施してください。
+    
+    ```bash
+    astro dev init
+    ```
+
+
+## Astro 実行
+1. **spark起動(コンテナ)**
+
+    以下のコマンドをを実行してください
+    ```bash
+    cd ./spark/notebooks/stock_transform
+    ```
+    ```bash
+    docker build . -t airflow/stock-app
+    ```
+
+2. **astro 立ち上げ**
+
+    以下のコマンドをを実行してください
+　　
+    ```bash
+    astro dev start
+    ```
+    
+3. **DAG実行**
+
+    localhost:8080にアクセスし、admin/adminでログイン
+    DAGの実行をし、ログの確認をする
+
+### NOTE
+- spark, minioは必要に応じてリプレースまたは変更をしてください。
+- あくまでも、Astronomer検証のためのソースコードです。いかなるプロジェクトと関連性はありません。
 
 ========
 
