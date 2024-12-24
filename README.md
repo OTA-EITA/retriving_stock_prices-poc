@@ -79,7 +79,7 @@ Connections定義を追加することで、各種API・DB・クラウドコン�
     ```
 2. **DAG単体テストを行う**
 
-    [Apache CLI](https://airflow.apache.org/docs/apache-airflow/stable/cli-and-env-variables-ref.html)を使用します。
+    [Apache Airflow CLI](https://airflow.apache.org/docs/apache-airflow/stable/cli-and-env-variables-ref.html)を使用します。
     ```bash
     airflow tasks test <DAG_ID> <TASK_ID> <EXECUTION_DATE>
     ```
