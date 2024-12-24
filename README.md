@@ -29,7 +29,7 @@ Airflow の検証用リポジトリ
     docker build . -t airflow/stock-app
     ```
 
-2. **astro 立ち上げ**
+2. **Astroでコンテナ 立ち上げ**
 
     以下のコマンドをを実行してください
 　　
@@ -43,7 +43,34 @@ Airflow の検証用リポジトリ
     DAGの実行をし、ログの確認をする
 
 
-## テスト実行**
+## テスト実行前処理(改修予定)
+
+1. **Connctionsの追加**
+Connections定義を追加することで、各種API・DB・クラウドコンピューティングサービスへの接続が可能になります。
+- ログイン後の上のウィジット内`Admin`→`Connections`をクリック
+- `List Connections`内で、以下の`Connection`を追加します。
+    1. minio(s3)
+        - Connection Id: minio
+        - Connection Type: Amazon Web Services
+        - AWS Access Key ID: minio
+        - Extra: ```{"endpoint_url": "http://minio:9000"}```
+    2. postgres(postgreSQL)
+        - Connection Id: postgres
+        - Connection Type: Postgres
+        - Host: postgres
+        - Login: postgres
+        - Port: 5432
+    3. slack(Slack API)
+        - Connection Id: slack
+        - Connection Type: Slack API
+        - Slack API Token: xoxb-**************(任意のものを入力してください) 
+    4. stock_api(Yahoo Finance)
+        - Connection Id: stock_api
+        - Connection Type: HTTP
+        - Host: https://query1.finance.yahoo.com/
+        - Extra: ```{"endpoint": "/v8/finance/chart/","headers": {"Content-Type": "application/json","User-Agent": "Mozilla/5.0"}}```
+
+## テスト実行
 1. **apache airflow のコンテナに入る**
 
     プロジェクトのルートディレクトリに移動し、以下のコマンドを実行
@@ -64,7 +91,11 @@ Airflow の検証用リポジトリ
     ```
     などを実行すると、DAG単体コンテナ内でシミュレートとテストがなされます。戻り値の確認に最適です。
 
-
+## DAGを実行
+1. UIにログイン後、上部ウィジェット`DAGs`をクリック
+2. 動かしたいDAGを選択
+3. UI上のタイムスタンプ右の[→]ボタンをクリック
+4. 逐次ステータスとログの確認
 
 ### NOTE
 - spark, minioは必要に応じてリプレースまたは変更をしてください。
