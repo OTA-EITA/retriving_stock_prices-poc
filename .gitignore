@@ -147,3 +147,5 @@ airflow.db
 .DS_Store
 .git
 astro
+
+__azurite_
